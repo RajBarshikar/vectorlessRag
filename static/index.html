@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vectorless RAG — PageIndex Powered</title>
+    <meta name="description" content="Reasoning-based RAG system powered by PageIndex Technology. No vector databases, no chunking — pure LLM reasoning over hierarchical document indexes.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="bg-grid"></div>
+    <div class="bg-glow bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2"></div>
+    <div class="bg-glow bg-glow-3"></div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="header-inner">
+            <div class="logo">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="4" y="2" width="24" height="28" rx="3" stroke="currentColor" stroke-width="2"/>
+                        <path d="M9 8h14M9 12h14M9 16h10M9 20h7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                        <circle cx="24" cy="24" r="6" fill="url(#grad)" stroke="currentColor" stroke-width="1.5"/>
+                        <path d="M22 24l1.5 1.5L26 22" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <defs><linearGradient id="grad" x1="18" y1="18" x2="30" y2="30"><stop stop-color="#6366f1"/><stop offset="1" stop-color="#a855f7"/></linearGradient></defs>
+                    </svg>
+                </div>
+                <div>
+                    <h1>Vectorless RAG</h1>
+                    <p class="tagline">Reasoning-based retrieval powered by PageIndex</p>
+                </div>
+            </div>
+            <div class="header-badges">
+                <span class="badge badge-purple">No Vector DB</span>
+                <span class="badge badge-blue">No Chunking</span>
+                <span class="badge badge-green">LLM Reasoning</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Layout -->
+    <main class="main-layout">
+        <!-- Left Panel: Document & Tree -->
+        <aside class="panel panel-left" id="leftPanel">
+            <div class="panel-header">
+                <h2>📄 Documents</h2>
+                <button class="btn-icon" id="refreshDocsBtn" title="Refresh">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4v6h6M23 20v-6h-6"/><path d="M20.49 9A9 9 0 105.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 013.51 15"/></svg>
+                </button>
+            </div>
+
+            <!-- Upload Section -->
+            <div class="upload-zone" id="uploadZone">
+                <div class="upload-content">
+                    <svg class="upload-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M24 32V16m0 0l-8 8m8-8l8 8" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M40 32v6a4 4 0 01-4 4H12a4 4 0 01-4-4v-6" stroke-linecap="round"/>
+                    </svg>
+                    <p>Drop PDF here or <span class="upload-link">browse</span></p>
+                    <p class="upload-hint">PDF files up to 100MB</p>
+                </div>
+                <input type="file" id="fileInput" accept=".pdf" hidden>
+            </div>
+
+            <!-- Upload Progress -->
+            <div class="upload-progress" id="uploadProgress" style="display: none;">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <p class="progress-text" id="progressText">Indexing document...</p>
+            </div>
+
+            <!-- Document List -->
+            <div class="doc-list" id="docList">
+                <!-- Documents populated dynamically -->
+            </div>
+
+            <!-- Tree Visualization -->
+            <div class="panel-header" style="margin-top: 16px;">
+                <h2>🌲 Document Tree</h2>
+            </div>
+            <div class="tree-container" id="treeContainer">
+                <p class="tree-placeholder">Select a document to view its tree structure</p>
+            </div>
+        </aside>
+
+        <!-- Center Panel: Chat -->
+        <section class="panel panel-center">
+            <div class="chat-container">
+                <!-- Chat Messages -->
+                <div class="chat-messages" id="chatMessages">
+                    <div class="welcome-message">
+                        <div class="welcome-icon">
+                            <svg viewBox="0 0 64 64" fill="none">
+                                <circle cx="32" cy="32" r="28" stroke="url(#wgrad)" stroke-width="2"/>
+                                <path d="M20 28c0-6.627 5.373-12 12-12s12 5.373 12 12" stroke="url(#wgrad)" stroke-width="2" stroke-linecap="round"/>
+                                <circle cx="26" cy="30" r="2" fill="#a78bfa"/>
+                                <circle cx="38" cy="30" r="2" fill="#a78bfa"/>
+                                <path d="M26 38c2 3 8 3 12 0" stroke="#a78bfa" stroke-width="2" stroke-linecap="round"/>
+                                <defs><linearGradient id="wgrad" x1="4" y1="4" x2="60" y2="60"><stop stop-color="#6366f1"/><stop offset="1" stop-color="#a855f7"/></linearGradient></defs>
+                            </svg>
+                        </div>
+                        <h2>Welcome to Vectorless RAG</h2>
+                        <p>Upload a PDF document, then ask questions. The system uses <strong>LLM reasoning</strong> to navigate a hierarchical document tree — no vector embeddings needed.</p>
+
+                        <div class="features-grid">
+                            <div class="feature-card">
+                                <span class="feature-icon">🌲</span>
+                                <h3>Tree Index</h3>
+                                <p>Documents are structured as navigable tree hierarchies</p>
+                            </div>
+                            <div class="feature-card">
+                                <span class="feature-icon">🧠</span>
+                                <h3>LLM Reasoning</h3>
+                                <p>AI reasons step-by-step to find relevant sections</p>
+                            </div>
+                            <div class="feature-card">
+                                <span class="feature-icon">📍</span>
+                                <h3>Page References</h3>
+                                <p>Every answer includes traceable page citations</p>
+                            </div>
+                            <div class="feature-card">
+                                <span class="feature-icon">⚡</span>
+                                <h3>No Vectors</h3>
+                                <p>Zero vector DB, zero embeddings, pure reasoning</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Chat Input -->
+                <div class="chat-input-container">
+                    <div class="chat-input-wrapper">
+                        <textarea id="chatInput" placeholder="Ask a question about your document..." rows="1"></textarea>
+                        <button class="send-btn" id="sendBtn" title="Send">
+                            <svg viewBox="0 0 24 24" fill="none">
+                                <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </button>
+                    </div>
+                    <p class="input-hint">Press <kbd>Enter</kbd> to send, <kbd>Shift+Enter</kbd> for new line</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Right Panel: Retrieved Context -->
+        <aside class="panel panel-right" id="rightPanel">
+            <div class="panel-header">
+                <h2>🔍 Retrieved Context</h2>
+            </div>
+            <div class="context-container" id="contextContainer">
+                <p class="context-placeholder">Ask a question to see the retrieved sections and reasoning trace</p>
+            </div>
+        </aside>
+    </main>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
